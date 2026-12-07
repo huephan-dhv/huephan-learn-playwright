@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import path from 'path';
+import * as path from 'path';
 import { pathToFileURL } from 'url';
 
 const DEMO_APP_URL = pathToFileURL(path.join(__dirname, '..', 'demo-app', 'index.html')).href;

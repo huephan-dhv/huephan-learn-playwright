@@ -1,21 +1,20 @@
 {
-  "name": "dung-learn-playwright",
+  "name": "huephan-learn-playwright",
   "version": "1.0.0",
-  "description": "",
-  "homepage": "https://github.com/dung9273/dung-learn-playwright#readme",
+  "description": "Learning JavaScript, TypeScript and Playwright UI testing",
+  "homepage": "https://github.com/huephan-dhv/huephan-learn-playwright#readme",
   "bugs": {
-    "url": "https://github.com/dung9273/dung-learn-playwright/issues"
+    "url": "https://github.com/huephan-dhv/huephan-learn-playwright/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dung9273/dung-learn-playwright.git"
+    "url": "git+https://github.com/huephan-dhv/huephan-learn-playwright.git"
   },
   "license": "ISC",
-  "author": "",
+  "author": "Hue Phan",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
-
   }
 }

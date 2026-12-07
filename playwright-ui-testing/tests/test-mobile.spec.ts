@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import path from 'path';
+import * as path from 'path';
 import { pathToFileURL } from 'url';
 
 // Runs only in the "mobile-test" project (iPhone 12), see playwright.config.ts.
