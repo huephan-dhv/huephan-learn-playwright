@@ -35,17 +35,26 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'mobile-test',
+      testMatch: 'test-mobile.spec.ts',
+      use: { ...devices['iPhone 12'] },
+    },
+
+    {
       name: 'chromium',
+      testIgnore: 'test-mobile.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testIgnore: 'test-mobile.spec.ts',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testIgnore: 'test-mobile.spec.ts',
       use: { ...devices['Desktop Safari'] },
     },
 

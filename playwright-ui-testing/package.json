@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:demo": "playwright test demo-app.spec.ts --project=chromium",
+    "test:mobile": "playwright test --project=mobile-test",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
