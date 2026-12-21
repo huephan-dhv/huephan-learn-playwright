@@ -1,0 +1,17 @@
+{
+  "name": "playwright-testcases",
+  "version": "1.0.0",
+  "description": "Foundation test cases written with Playwright and the Page Object Model",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5"
+  }
+}
