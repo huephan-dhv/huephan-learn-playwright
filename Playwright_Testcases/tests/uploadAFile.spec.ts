@@ -8,8 +8,8 @@ test('TC07 - Upload a file', async ({ page, uploadPage }) => {
   // Step 2: Navigate to https://the-internet.herokuapp.com/upload
   await page.goto(uploadPage.url);
 
-  // Step 3: Attach the file testData/bb.txt to the file input
-  const filePath = path.join(process.cwd(), 'testData', 'bb.txt');
+  // Step 3: Attach the file test-data/bb.txt to the file input
+  const filePath = path.join(process.cwd(), 'test-data', 'bb.txt');
   await uploadPage.fileInput.setInputFiles(filePath);
 
   // Step 4: Click on Upload button

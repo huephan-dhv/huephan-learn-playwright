@@ -15,7 +15,7 @@ export class DownloadPage {
   }
 
   // The download list only shows files people have uploaded, and the site resets it.
-  // Upload the file from testData first when it is not listed, then come back to the download page.
+  // Upload the file from test-data first when it is not listed, then come back to the download page.
   async ensureFileListed(fileName: string, sourcePath: string): Promise<void> {
     await this.page.goto(this.url);
     if ((await this.fileLink(fileName).count()) > 0) return;

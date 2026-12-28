@@ -5,7 +5,7 @@ test('TC05 - Dropdown - Select multiple options', async ({ page, multiSelectPage
   // Step 1: Open browser (opened by the Playwright page fixture)
 
   // Step 2: Navigate to https://output.jsbin.com/osebed/2
-  // (runs on the local copy testSite/multiSelect.html: jsbin blocks automated browsers)
+  // (runs on the local copy test-site/multiSelect.html: jsbin blocks automated browsers)
   await page.goto(multiSelectPage.url);
 
   // Step 3: Select "apple" and "banana" from #fruits

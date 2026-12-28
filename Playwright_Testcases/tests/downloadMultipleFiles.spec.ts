@@ -6,9 +6,9 @@ import { test, expect } from '../fixtures/baseTest';
 test('TC13 - Download multiple files', async ({ page, downloadPage }) => {
   const fileNames = ['doc.txt', 'bb.txt'];
 
-  // Precondition: each file is listed on the download page (uploaded from testData if missing)
+  // Precondition: each file is listed on the download page (uploaded from test-data if missing)
   for (const fileName of fileNames) {
-    await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'testData', fileName));
+    await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'test-data', fileName));
   }
 
   // Step 1: Open browser (opened by the Playwright page fixture)

@@ -3,7 +3,7 @@ import { pathToFileURL } from 'url';
 import { Locator, Page } from '@playwright/test';
 
 export class MultiSelectPage {
-  readonly url = pathToFileURL(path.join(process.cwd(), 'testSite', 'multiSelect.html')).href;
+  readonly url = pathToFileURL(path.join(process.cwd(), 'test-site', 'multiSelect.html')).href;
 
   readonly fruitsList: Locator;
   readonly selectedFruits: Locator;

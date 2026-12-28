@@ -8,8 +8,8 @@ test('TC12 - Download a single file', async ({ page, downloadPage }) => {
   const savePath = path.join(process.cwd(), 'download', fileName);
   fs.rmSync(savePath, { force: true });
 
-  // Precondition: the file is listed on the download page (uploaded from testData if missing)
-  await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'testData', fileName));
+  // Precondition: the file is listed on the download page (uploaded from test-data if missing)
+  await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'test-data', fileName));
 
   // Step 1: Open browser (opened by the Playwright page fixture)
 
