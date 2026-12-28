@@ -1,10 +1,10 @@
 import { Locator, Page } from '@playwright/test';
 
 export class DragAndDropPage {
-  readonly url = 'https://the-internet.herokuapp.com/drag_and_drop';
+  url = 'https://the-internet.herokuapp.com/drag_and_drop';
 
-  readonly columnA: Locator;
-  readonly columnB: Locator;
+  columnA: Locator;
+  columnB: Locator;
 
   constructor(page: Page) {
     this.columnA = page.locator('#column-a');

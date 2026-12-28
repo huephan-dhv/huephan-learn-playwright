@@ -1,13 +1,13 @@
 import { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
-  readonly url = 'https://the-internet.herokuapp.com/login';
-  readonly secureUrl = 'https://the-internet.herokuapp.com/secure';
+  url = 'https://the-internet.herokuapp.com/login';
+  secureUrl = 'https://the-internet.herokuapp.com/secure';
 
-  readonly usernameInput: Locator;
-  readonly passwordInput: Locator;
-  readonly loginButton: Locator;
-  readonly flashMessage: Locator;
+  usernameInput: Locator;
+  passwordInput: Locator;
+  loginButton: Locator;
+  flashMessage: Locator;
 
   constructor(page: Page) {
     this.usernameInput = page.getByLabel('Username');

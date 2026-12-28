@@ -1,17 +1,17 @@
 import { Locator, Page } from '@playwright/test';
 
 export class StatusCodesPage {
-  readonly url = 'https://the-internet.herokuapp.com/status_codes';
+  url = 'https://the-internet.herokuapp.com/status_codes';
 
-  readonly link200: Locator;
-  readonly link301: Locator;
-  readonly link404: Locator;
-  readonly link500: Locator;
-  readonly hereLink: Locator;
-  readonly message200: Locator;
-  readonly message301: Locator;
-  readonly message404: Locator;
-  readonly message500: Locator;
+  link200: Locator;
+  link301: Locator;
+  link404: Locator;
+  link500: Locator;
+  hereLink: Locator;
+  message200: Locator;
+  message301: Locator;
+  message404: Locator;
+  message500: Locator;
 
   constructor(page: Page) {
     this.link200 = page.getByRole('link', { name: '200', exact: true });

@@ -1,13 +1,11 @@
 import { Locator, Page } from '@playwright/test';
 
 export class DropdownPage {
-  readonly url = 'https://the-internet.herokuapp.com/dropdown';
+  url = 'https://the-internet.herokuapp.com/dropdown';
 
-  readonly dropdown: Locator;
-  readonly selectedOption: Locator;
+  dropdown: Locator;
 
   constructor(page: Page) {
-    this.dropdown = page.getByRole('combobox');
-    this.selectedOption = this.dropdown.getByRole('option', { selected: true });
+    this.dropdown = page.locator('#dropdown');
   }
 }

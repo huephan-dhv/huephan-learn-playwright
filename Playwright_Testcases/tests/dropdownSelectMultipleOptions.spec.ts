@@ -1,18 +1,19 @@
-import { test, expect } from '../fixtures/baseTest';
+import { test, expect } from '@playwright/test';
+import { MultiSelectPage } from '../pages/MultiSelectPage';
 
-// TC05: Dropdown - Select multiple options
-test('TC05 - Dropdown - Select multiple options', async ({ page, multiSelectPage }) => {
-  // Step 1: Open browser (opened by the Playwright page fixture)
+test('TC05 - Dropdown - Select multiple options', async ({ page }) => {
+  // Step 1: Open browser (Playwright opens it automatically)
+  const multiSelectPage = new MultiSelectPage(page);
 
-  // Step 2: Navigate to https://output.jsbin.com/osebed/2
-  // (runs on the local copy test-site/multiSelect.html: jsbin blocks automated browsers)
+  // Step 2: Navigate to the multiple select page (local copy of https://output.jsbin.com/osebed/2)
   await page.goto(multiSelectPage.url);
 
   // Step 3: Select "apple" and "banana" from #fruits
   await multiSelectPage.fruitsList.selectOption(['apple', 'banana']);
 
-  // Step 4: Verify both "Apple" and "Banana" are selected
-  await expect(multiSelectPage.selectedFruits).toHaveCount(2);
-  await expect(multiSelectPage.appleOption).toHaveJSProperty('selected', true);
-  await expect(multiSelectPage.bananaOption).toHaveJSProperty('selected', true);
+  // Step 4: Verify both "Apple" and "Banana" are selected (same order as on the page)
+  await expect(multiSelectPage.fruitsList).toHaveValues(['banana', 'apple']);
+
+  // Step 5: Close browser if the test passed
+  await page.close();
 });

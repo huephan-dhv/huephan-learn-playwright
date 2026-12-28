@@ -1,12 +1,12 @@
 import { Locator, Page } from '@playwright/test';
 
 export class UploadPage {
-  readonly url = 'https://the-internet.herokuapp.com/upload';
+  url = 'https://the-internet.herokuapp.com/upload';
 
-  readonly fileInput: Locator;
-  readonly uploadButton: Locator;
-  readonly uploadedHeading: Locator;
-  readonly uploadedFiles: Locator;
+  fileInput: Locator;
+  uploadButton: Locator;
+  uploadedHeading: Locator;
+  uploadedFiles: Locator;
 
   constructor(page: Page) {
     this.fileInput = page.locator('#file-upload');

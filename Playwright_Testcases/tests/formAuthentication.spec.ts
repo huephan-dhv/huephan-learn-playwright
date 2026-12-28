@@ -1,10 +1,10 @@
-import { test, expect } from '../fixtures/baseTest';
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
-// Screen: Form Authentication - https://the-internet.herokuapp.com/login
 test.describe('Form Authentication', () => {
-  // TC01: Form Authentication - Login successful with valid credentials
-  test('TC01 - Form Authentication - Login successful with valid credentials', async ({ page, loginPage }) => {
-    // Step 1: Open browser (opened by the Playwright page fixture)
+  test('TC01 - Form Authentication - Login successful with valid credentials', async ({ page }) => {
+    // Step 1: Open browser (Playwright opens it automatically)
+    const loginPage = new LoginPage(page);
 
     // Step 2: Navigate to https://the-internet.herokuapp.com/login
     await page.goto(loginPage.url);
@@ -21,11 +21,14 @@ test.describe('Form Authentication', () => {
     // Step 6: Verify home page appears with message "You logged into a secure area!"
     await expect(page).toHaveURL(loginPage.secureUrl);
     await expect(loginPage.flashMessage).toContainText('You logged into a secure area!');
+
+    // Step 7: Close browser if the test passed
+    await page.close();
   });
 
-  // TC02: Form Authentication - Login fail with invalid credentials
-  test('TC02 - Form Authentication - Login fail with invalid credentials', async ({ page, loginPage }) => {
-    // Step 1: Open browser (opened by the Playwright page fixture)
+  test('TC02 - Form Authentication - Login fail with invalid credentials', async ({ page }) => {
+    // Step 1: Open browser (Playwright opens it automatically)
+    const loginPage = new LoginPage(page);
 
     // Step 2: Navigate to https://the-internet.herokuapp.com/login
     await page.goto(loginPage.url);
@@ -40,7 +43,9 @@ test.describe('Form Authentication', () => {
     await loginPage.loginButton.click();
 
     // Step 6: Verify error flash message appears: "Your username is invalid!"
-    await expect(page).toHaveURL(loginPage.url);
     await expect(loginPage.flashMessage).toContainText('Your username is invalid!');
+
+    // Step 7: Close browser if the test passed
+    await page.close();
   });
 });

@@ -1,10 +1,10 @@
 import { Locator, Page } from '@playwright/test';
 
 export class CheckboxesPage {
-  readonly url = 'https://the-internet.herokuapp.com/checkboxes';
+  url = 'https://the-internet.herokuapp.com/checkboxes';
 
-  readonly checkbox1: Locator;
-  readonly checkbox2: Locator;
+  checkbox1: Locator;
+  checkbox2: Locator;
 
   constructor(page: Page) {
     this.checkbox1 = page.getByRole('checkbox').nth(0);

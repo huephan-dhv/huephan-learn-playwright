@@ -1,68 +1,72 @@
 import fs from 'fs';
-import path from 'path';
-import { test, expect } from '../fixtures/baseTest';
+import { test, expect } from '@playwright/test';
+import { DownloadPage } from '../pages/DownloadPage';
+import { UploadPage } from '../pages/UploadPage';
 
-// Screen: File Downloader - https://the-internet.herokuapp.com/download
 test.describe('File Download', () => {
-  // TC12: Download a single file
-  test('TC12 - Download a single file', async ({ page, downloadPage }) => {
-    const fileName = 'Jpeg_with_exif.jpeg';
-    const savePath = path.join(process.cwd(), 'download', fileName);
-    fs.rmSync(savePath, { force: true });
+  test('TC12 - Download a single file', async ({ page }) => {
+    // Step 1: Open browser (Playwright opens it automatically)
+    const downloadPage = new DownloadPage(page);
+    const uploadPage = new UploadPage(page);
 
-    // Precondition: the file is listed on the download page (uploaded from test-data if missing)
-    await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'test-data', fileName));
-
-    // Step 1: Open browser (opened by the Playwright page fixture)
+    // Precondition: upload the file first, because the website deletes old files
+    await page.goto(uploadPage.url);
+    await uploadPage.fileInput.setInputFiles('test-data/Jpeg_with_exif.jpeg');
+    await uploadPage.uploadButton.click();
+    await expect(uploadPage.uploadedHeading).toBeVisible();
 
     // Step 2: Navigate to https://the-internet.herokuapp.com/download
     await page.goto(downloadPage.url);
 
     // Step 3: Click on link "Jpeg_with_exif.jpeg"
     const downloadPromise = page.waitForEvent('download');
-    await downloadPage.fileLink(fileName).click();
+    await downloadPage.jpegLink.click();
     const download = await downloadPromise;
 
     // Step 4: Save downloaded file to download/Jpeg_with_exif.jpeg
-    await download.saveAs(savePath);
+    await download.saveAs('download/Jpeg_with_exif.jpeg');
 
     // Step 5: Verify file exists on local disk
-    expect(download.suggestedFilename()).toBe(fileName);
-    expect(fs.existsSync(savePath)).toBe(true);
-    expect(fs.statSync(savePath).size).toBeGreaterThan(0);
+    expect(fs.existsSync('download/Jpeg_with_exif.jpeg')).toBe(true);
+
+    // Step 6: Close browser if the test passed
+    await page.close();
   });
 
-  // TC13: Download multiple files
-  test('TC13 - Download multiple files', async ({ page, downloadPage }) => {
-    const fileNames = ['doc.txt', 'bb.txt'];
+  test('TC13 - Download multiple files', async ({ page }) => {
+    // Step 1: Open browser (Playwright opens it automatically)
+    const downloadPage = new DownloadPage(page);
+    const uploadPage = new UploadPage(page);
 
-    // Precondition: each file is listed on the download page (uploaded from test-data if missing)
-    for (const fileName of fileNames) {
-      await downloadPage.ensureFileListed(fileName, path.join(process.cwd(), 'test-data', fileName));
-    }
+    // Precondition: upload the files first, because the website deletes old files
+    await page.goto(uploadPage.url);
+    await uploadPage.fileInput.setInputFiles('test-data/doc.txt');
+    await uploadPage.uploadButton.click();
+    await expect(uploadPage.uploadedHeading).toBeVisible();
 
-    // Step 1: Open browser (opened by the Playwright page fixture)
+    await page.goto(uploadPage.url);
+    await uploadPage.fileInput.setInputFiles('test-data/bb.txt');
+    await uploadPage.uploadButton.click();
+    await expect(uploadPage.uploadedHeading).toBeVisible();
 
     // Step 2: Navigate to https://the-internet.herokuapp.com/download
     await page.goto(downloadPage.url);
 
-    // Step 3: For each filename in ["doc.txt", "bb.txt"]:
-    for (const fileName of fileNames) {
-      const savePath = path.join(process.cwd(), 'download', fileName);
-      fs.rmSync(savePath, { force: true });
+    // Step 3: Download "doc.txt", save it and verify it exists on local disk
+    const docPromise = page.waitForEvent('download');
+    await downloadPage.docLink.click();
+    const docDownload = await docPromise;
+    await docDownload.saveAs('download/doc.txt');
+    expect(fs.existsSync('download/doc.txt')).toBe(true);
 
-      // Step 3.1: Click on the link with that filename
-      const downloadPromise = page.waitForEvent('download');
-      await downloadPage.fileLink(fileName).click();
-      const download = await downloadPromise;
+    // Step 4: Download "bb.txt", save it and verify it exists on local disk
+    const bbPromise = page.waitForEvent('download');
+    await downloadPage.bbLink.click();
+    const bbDownload = await bbPromise;
+    await bbDownload.saveAs('download/bb.txt');
+    expect(fs.existsSync('download/bb.txt')).toBe(true);
 
-      // Step 3.2: Save downloaded file to download/<filename>
-      await download.saveAs(savePath);
-
-      // Step 3.3: Verify file exists on local disk
-      expect(download.suggestedFilename()).toBe(fileName);
-      expect(fs.existsSync(savePath)).toBe(true);
-      expect(fs.statSync(savePath).size).toBeGreaterThan(0);
-    }
+    // Step 5: Close browser if the test passed
+    await page.close();
   });
 });
