@@ -1,3 +1,5 @@
+// TC09: Drag & Drop columns
+
 import { test, expect } from '@playwright/test';
 import { DragAndDropPage } from '../pages/DragAndDropPage';
 
