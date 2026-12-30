@@ -1,3 +1,5 @@
+// TC11: Right click - Context menu
+
 import { test, expect } from '@playwright/test';
 import { ContextMenuPage } from '../pages/ContextMenuPage';
 
