@@ -1,3 +1,5 @@
+// TC10: Horizontal Slider - Set value to 3.5
+
 import { test, expect } from '@playwright/test';
 import { HorizontalSliderPage } from '../pages/HorizontalSliderPage';
 
