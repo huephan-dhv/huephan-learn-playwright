@@ -1,3 +1,5 @@
+// TC03: Checkboxes - Check to a box
+
 import { test, expect } from '@playwright/test';
 import { CheckboxesPage } from '../pages/CheckboxesPage';
 
