@@ -1,3 +1,5 @@
+// TC04: Dropdown - Select single option
+
 import { test, expect } from '@playwright/test';
 import { DropdownPage } from '../pages/DropdownPage';
 
