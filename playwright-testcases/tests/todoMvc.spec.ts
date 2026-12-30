@@ -1,3 +1,12 @@
+// TC15: TodoMVC - Add new todos
+// TC16: TodoMVC - Mark todo as completed
+// TC17: TodoMVC - Delete a todo
+// TC18: TodoMVC - Edit/rename a todo
+// TC19: TodoMVC - Clear completed todos
+// TC20: TodoMVC - Filter All/Active/Completed
+// TC21: TodoMVC - Persistence across page refresh
+// TC22: TodoMVC - Toggle all
+
 import { test, expect } from '@playwright/test';
 import { TodoMvcPage } from '../pages/TodoMvcPage';
 
