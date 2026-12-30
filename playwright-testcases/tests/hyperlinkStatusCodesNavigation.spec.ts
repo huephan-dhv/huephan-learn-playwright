@@ -1,3 +1,5 @@
+// TC06: Hyperlink - Status codes navigation
+
 import { test, expect } from '@playwright/test';
 import { StatusCodesPage } from '../pages/StatusCodesPage';
 
