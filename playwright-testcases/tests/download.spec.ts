@@ -11,7 +11,7 @@ test.describe('File Download', () => {
 
     // Precondition: upload the file first, because the website deletes old files
     await page.goto(uploadPage.url);
-    await uploadPage.fileInput.setInputFiles('test-data/Jpeg_with_exif.jpeg');
+    await uploadPage.fileInput.setInputFiles('testData/Jpeg_with_exif.jpeg');
     await uploadPage.uploadButton.click();
     await expect(uploadPage.uploadedHeading).toBeVisible();
 
@@ -40,12 +40,12 @@ test.describe('File Download', () => {
 
     // Precondition: upload the files first, because the website deletes old files
     await page.goto(uploadPage.url);
-    await uploadPage.fileInput.setInputFiles('test-data/doc.txt');
+    await uploadPage.fileInput.setInputFiles('testData/doc.txt');
     await uploadPage.uploadButton.click();
     await expect(uploadPage.uploadedHeading).toBeVisible();
 
     await page.goto(uploadPage.url);
-    await uploadPage.fileInput.setInputFiles('test-data/bb.txt');
+    await uploadPage.fileInput.setInputFiles('testData/bb.txt');
     await uploadPage.uploadButton.click();
     await expect(uploadPage.uploadedHeading).toBeVisible();
 
