@@ -1,3 +1,5 @@
+// TC07: Upload a file
+
 import { test, expect } from '@playwright/test';
 import { UploadPage } from '../pages/UploadPage';
 
