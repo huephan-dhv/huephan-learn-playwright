@@ -1,3 +1,5 @@
+// TC05: Dropdown - Select multiple options
+
 import { test, expect } from '@playwright/test';
 import { MultiSelectPage } from '../pages/MultiSelectPage';
 
