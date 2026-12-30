@@ -1,3 +1,6 @@
+// TC01: Form Authentication - Login successful with valid credentials
+// TC02: Form Authentication - Login fail with invalid credentials
+
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 
