@@ -1,3 +1,6 @@
+// TC12: Download a single file
+// TC13: Download multiple files
+
 import fs from 'fs';
 import { test, expect } from '@playwright/test';
 import { DownloadPage } from '../pages/DownloadPage';
