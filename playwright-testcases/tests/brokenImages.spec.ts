@@ -1,3 +1,5 @@
+// TC14: Detect broken images
+
 import { test, expect } from '@playwright/test';
 import { BrokenImagesPage } from '../pages/BrokenImagesPage';
 
